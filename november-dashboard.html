@@ -193,7 +193,7 @@ table.dt tr:hover td{background:#f8fafc}
       <div class="card col-12"><h3 class="between"><span><span style="font-size:inherit">🗺️</span> <span id="t-route"></span></span><span class="seg" id="routeMetric"><button data-rm="tickets" class="active"></button><button data-rm="receipt"></button><button data-rm="profit"></button></span></h3><div class="desc" id="d-route"></div><div id="c-route" class="chart-lg"></div></div>
 <div class="card col-6"><h3><span style="font-size:inherit">✈️</span> 航司盈亏分析（利润 / 单票利润）</h3><div class="desc"><span class="per-desc">统计期间 11.1–11.30</span> · 盈利 vs 亏损航司 · 单票利润=利润/票量 · 已剔除退票/废票</div><div class="tbl-wrap"><table class="dt" id="airPL"></table></div></div>
       <div class="card col-6"><h3><span style="font-size:inherit">🗺️</span> 航线盈亏分析（利润 / 单票利润）</h3><div class="desc"><span class="per-desc">统计期间 11.1–11.30</span> · 盈利 vs 亏损航线 · 单票利润=利润/票量 · 已剔除退票/废票</div><div class="tbl-wrap"><table class="dt" id="routePL"></table></div></div>
-      <div class="card col-12" id="card-cust-table"><h3>📋 客户账户明细</h3><p class="desc"><span class="per-desc">统计期间 11.1–11.30</span> · 按CustomerAccountName统计 · 新币账户已换算人民币 · 排除退票</p><div id="cust-table-wrap" style="overflow-x:auto"></div></div>
+      <div class="card col-12" id="card-cust-table"><h3>📋 客户账户明细</h3><p class="desc"><span class="per-desc">统计期间 11.1–11.30</span> · 按CustomerAccountName统计 · 新币账户已换算人民币</p><div id="cust-table-wrap" style="overflow-x:auto"></div></div>
       <div class="card col-12" id="card-cust-air"><h3 class="between"><span>🔎 <span id="t-ca">客户账户 × 航司明细</span></span><span id="ca-ctrl" style="position:relative"></span></h3><p class="desc" id="d-ca"></p><div id="ca-wrap" style="overflow-x:auto"></div></div>
       <div class="card col-12"><h3><span>•</span> <span id="t-tbl"></span></h3><div class="desc" id="d-tbl"></div><div class="tbl-wrap"><table class="dt" id="dtTable"></table></div></div>
       <div class="card col-12"><h3><span>•</span> <span id="t-act"></span></h3><div class="desc" id="d-act"></div><div class="acts" id="acts"></div></div>
@@ -485,7 +485,7 @@ function renderActions(){var t=tr();
 var viewMap={all:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],supply:[0,1,6,8,10],market:[7,8,3,4,9,12],ops:[0,3,4,10]};
 function applyView(v){var cards=document.querySelectorAll('#grid > .card');var show=viewMap[v];cards.forEach(function(card,idx){card.style.display=(v==='all'||show.indexOf(idx)>=0)?'':'none';});setTimeout(function(){window.dispatchEvent(new Event('resize'));},50);}
 
-_zhMap={'客户账户明细':'Customer Account Details','按CustomerAccountName统计 · 新币账户已换算人民币 · 排除退票':'By account · SGD converted to CNY · Excl. refunds','航司盈亏分析（利润 / 单票利润）':'Airline P&L (Profit / Per-ticket)',
+_zhMap={'客户账户明细':'Customer Account Details','按CustomerAccountName统计 · 新币账户已换算人民币':'By account · SGD converted to CNY','航司盈亏分析（利润 / 单票利润）':'Airline P&L (Profit / Per-ticket)',
   '航线盈亏分析（利润 / 单票利润）':'Route P&L (Profit / Per-ticket)',
   '盈利 vs 亏损航司 · 单票利润=利润/票量 · 已剔除退票/废票':'Profit vs Loss airlines · per-ticket=profit/tickets · refunds excluded',
   '盈利 vs 亏损航线 · 单票利润=利润/票量 · 已剔除退票/废票':'Profit vs Loss routes · per-ticket=profit/tickets · refunds excluded',
