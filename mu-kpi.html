@@ -44,12 +44,15 @@ table.dt tr.active{background:#fff7e6;font-weight:700}
 <div class="lang-seg"><button data-lang="zh" id="langZh">中文</button><button data-lang="en" id="langEn">EN</button></div>
 <div class="badge" id="hero-badge"></div></div></div>
 
+<div id="policyBox" style="background:linear-gradient(135deg,#f5f8ff,#fff);border:1px solid #c7d7fb;border-left:5px solid #5083fb;border-radius:14px;padding:14px 20px;margin:0 0 18px"></div>
+<div id="saleHead" style="font-size:15px;font-weight:800;color:#152237;margin:4px 0 10px;padding-left:10px;border-left:4px solid #f59e0b"></div>
 <div class="kpis">
-  <div class="kpi" style="--c:#f59e0b"><div class="l" id="k1l"></div><div class="v" style="color:#12b886">962.5%</div><div class="s" id="k1s"></div></div>
-  <div class="kpi" style="--c:#5083fb"><div class="l" id="k2l"></div><div class="v">284,703 <span style="font-size:12px">SGD</span></div><div class="s" id="k2s"></div></div>
+  <div class="kpi" style="--c:#f59e0b"><div class="l" id="k1l"></div><div class="v" style="color:#12b886">985.9%</div><div class="s" id="k1s"></div></div>
+  <div class="kpi" style="--c:#5083fb"><div class="l" id="k2l"></div><div class="v">291,608 <span style="font-size:12px">SGD</span></div><div class="s" id="k2s"></div></div>
   <div class="kpi" style="--c:#8b5cf6"><div class="l" id="k3l"></div><div class="v">29,578 <span style="font-size:12px">SGD</span></div><div class="s" id="k3s"></div></div>
-  <div class="kpi" style="--c:#12b886"><div class="l" id="k4l"></div><div class="v" style="color:#12b886">+240,335</div><div class="s" id="k4s"></div></div>
+  <div class="kpi" style="--c:#12b886"><div class="l" id="k4l"></div><div class="v" style="color:#12b886">+247,241</div><div class="s" id="k4s"></div></div>
 </div>
+
 
 <div class="grid">
   <div class="card col-6"><h3 id="gaugeTitle"></h3><div class="desc" id="gauge-desc"></div><div id="gauge" class="chart"></div></div>
@@ -60,52 +63,58 @@ table.dt tr.active{background:#fff7e6;font-weight:700}
   <div class="card col-5"><h3 id="originTitle"></h3><div id="origin" class="chart"></div></div>
 </div>
 
+<div class="card" id="flownCard" style="margin:14px 0"><h3 id="flTitle"></h3><div class="desc" id="flDesc"></div>
+ <div class="kpis" id="flKpis" style="margin:10px 0"></div>
+ <div class="card" style="box-shadow:none;border:1px solid #eef1f6;margin-bottom:14px"><h3>🎯 <span id="fgT"></span></h3><div class="desc" id="fgD"></div><div id="fgMU" class="chart"></div></div>
+ <div class="grid" style="margin-top:0"><div class="card col-6" style="box-shadow:none;border:1px solid #eef1f6"><div id="flCmp" class="chart"></div></div>
+ <div class="card col-6" style="box-shadow:none;border:1px solid #eef1f6"><div id="flBar" class="chart"></div></div></div></div>
+
 <div class="footer" id="footerText"></div>
 
 <script>
-var MU={"airline": "MU", "airlineName": "东方航空", "party": "中国东方航空 / Leading Holiday", "period": "2026.9.15-12.31", "basis": "Net Flown Revenue 净已飞行收入(同比增长率)", "rev_cur": 284702.8, "rev_base": 29578.3, "growth": 962.5, "targetTier": "T3", "curBand": "T3", "t3_threshold": 150, "need_rev_t3": 44367.45, "gap_rev": 0, "sin": 215340.65, "nonsin": 69362.16, "orders_cur": 906, "orders_base": 31, "byMonthCur": {"2026-09": 26433.61, "2026-10": 90072.9, "2026-11": 114056.6, "2026-12": 54139.69}, "byMonthBase": {"2025-10": 11407.83, "2025-11": 6129.29, "2025-12": 12041.19}, "bands": [{"tier": "T0", "lo": 100, "hi": 110}, {"tier": "T1", "lo": 110, "hi": 130}, {"tier": "T2", "lo": 130, "hi": 150}, {"tier": "T3", "lo": 150, "hi": null}], "ratesT3": {"SIN_FB": 4.5, "SIN_PE": 3.5, "nonSIN": 1.0}, "rateInfo": {"cur": 0.194233, "base": 0.184024}, "asOf": "11.30", "today": "2026-12-02", "tp": 71.3, "surplus_t3": 240335.3};
-var G=962.5, GPCT=100;
+var MU={"airline": "MU", "airlineName": "东方航空", "party": "中国东方航空 / Leading Holiday", "period": "2026.9.15-12.31", "basis": "Net Flown Revenue 净已飞行收入(同比增长率)", "rev_cur": 291608.07, "rev_base": 29578.3, "growth": 985.9, "targetTier": "T3", "curBand": "T3", "t3_threshold": 150, "need_rev_t3": 44367.45, "gap_rev": 0, "sin": 221686.56, "nonsin": 69921.51, "orders_cur": 932, "orders_base": 31, "byMonthCur": {"2026-09": 26433.61, "2026-10": 90204.32, "2026-11": 113595.71, "2026-12": 61374.43}, "byMonthBase": {"2025-10": 11407.83, "2025-11": 6129.29, "2025-12": 12041.19}, "bands": [{"tier": "T0", "lo": 100, "hi": 110}, {"tier": "T1", "lo": 110, "hi": 130}, {"tier": "T2", "lo": 130, "hi": 150}, {"tier": "T3", "lo": 150, "hi": null}], "ratesT3": {"SIN_FB": 4.5, "SIN_PE": 3.5, "nonSIN": 1.0}, "rateInfo": {"cur": 0.194726, "base": 0.184024}, "asOf": "12.6", "today": "2026-12-10", "tp": 76.9, "surplus_t3": 247240.62, "flown": {"rev": 248024.81, "sin": 188393.88, "nonsin": 59630.93, "orders": 805, "growth": 838.5, "surplus_t3": 203657.36, "unflown_rev": 43583.26, "unflown_orders": 127, "flown_pct": 85.1, "byMonth": {"2026-09": 26433.61, "2026-10": 90204.32, "2026-11": 113595.71, "2026-12": 17791.17}, "asOf": "2026-12-06", "issueSale": {"2026-09": 6026.51, "2026-10": 152250.15, "2026-11": 123890.5, "2026-12": 9440.91}, "issueFlown": {"2026-09": 6026.51, "2026-10": 144725.03, "2026-11": 94593.87, "2026-12": 2679.4}, "issueN": {"2026-09": 12, "2026-10": 525, "2026-11": 367, "2026-12": 28}, "issueNF": {"2026-09": 12, "2026-10": 504, "2026-11": 284, "2026-12": 5}}};
+var G=985.9, GPCT=100;
 
 var I18N={
  zh:{
   title:"✈️ MU 东方航空 · 后返 KPI 完成进度",
-  sub:"适用期 2026.9.15-12.31(按飞行日期) · 目标 T3(同比增长率≥150%) · 截止 11.30 · 甲方中国东方航空 / 乙方 Leading Holiday",
+  sub:"适用期 2026.9.15-12.31(按飞行日期) · 目标 T3(同比增长率≥150%) · 截止 12.6 · 甲方中国东方航空 / 乙方 Leading Holiday",
   heroBadge:"✅ 已达 T3",
-  rateBadge:"CNY→SGD 0.194233", asOf:"📅 数据截止 2026.11.30",
-  k1l:"同比增长率", k1s:"本期净飞行收入 / 2025同期",
-  k2l:"2026本期净飞行收入", k2s:"906单(排除A/O/X) · 截至11.30",
+  rateBadge:"CNY→SGD 0.194726", asOf:"📅 数据截止 2026.12.6",
+  k1l:"同比增长率（销售进度）", k1s:"本期净飞行收入 / 2025同期",
+  k2l:"2026本期净飞行收入", k2s:"932单(排除A/O/X) · 截至12.6",
   k3l:"2025同期基数", k3s:"31单",
-  k4l:"已达 T3 · 超出门槛", k4s:"本期 284,703 ≥ T3门槛 44,367 SGD",
+  k4l:"已达 T3 · 超出门槛", k4s:"本期 291,608 ≥ T3门槛 44,367 SGD",
   gaugeTitle:"🎯 T3 增长率完成进度(门槛150%)",
   gaugeDesc:"目标 T3：本期净飞行收入 ≥ 44,367 SGD（同比增长率≥150%，=2025基数29,578×150%） · 销售期 26年9月15日-12月31日",
-  gaugeCenter:['增长率 / T3门槛150%','当前 已达T3','时间进度 71.3%'],
+  gaugeCenter:['增长率 / T3门槛150%','当前 已达T3','时间进度 76.9%'],
   cmpTitle:"📊 2025 vs 2026 月度净飞行收入对比(SGD)",
   cmpCats:['9月','10月','11月','12月'], cmpBase:'2025同期', cmpCur:'2026本期',
   bandTitle:"📋 Achievement Band 档位表(按净飞行收入同比增长率)",
   bandHead:['档位','同比增长率','SIN始发·头等/商务','SIN始发·高端/经济','非SIN始发'],
   bandNote:"* 返点率按始发地×舱位×档位。非SIN始发(经/到SIN)固定1%。当前档位高亮。",
   originTitle:"🧭 本期始发结构", originSeries:'净飞行收入', originSin:'SIN始发', originNon:'非SIN始发', originFmt:'{point.name}: {point.y:,.0f} SGD ({point.percentage:.1f}%)',
-  footer:"MU后返KPI · 适用期2026.9.15-12.31(按飞行日期·净已飞行收入) · 目标T3同比增长≥150% · 排除A/O/X舱、婴儿票、NDC(WEBL)、包机；G舱计收入不返点 · 新币账户票面不变，人民币账户 CNY×0.194233→SGD(2025基数×0.184024) · 2026本期截止11.30"
+  footer:"MU后返KPI · 适用期2026.9.15-12.31(按飞行日期·净已飞行收入) · 目标T3同比增长≥150% · 排除A/O/X舱、婴儿票、NDC(WEBL)、包机；G舱计收入不返点 · 新币账户票面不变，人民币账户 CNY×0.194726→SGD(2025基数×0.184024) · 2026本期截止12.6"
  },
  en:{
   title:"✈️ MU China Eastern · Back-end Incentive KPI Progress",
-  sub:"Period 2026.9.15-12.31 (by flight date) · Target T3 (YoY growth ≥150%) · As of 11.30 · China Eastern Airlines / Leading Holiday",
+  sub:"Period 2026.9.15-12.31 (by flight date) · Target T3 (YoY growth ≥150%) · As of 12.6 · China Eastern Airlines / Leading Holiday",
   heroBadge:"✅ T3 achieved",
-  rateBadge:"CNY→SGD 0.194233", asOf:"📅 Data as of 30 Nov 2026",
-  k1l:"YoY Growth Rate", k1s:"Current net flown rev / 2025 same period",
-  k2l:"2026 Net Flown Revenue", k2s:"906 orders (excl. A/O/X) · as of Nov 8",
+  rateBadge:"CNY→SGD 0.194726", asOf:"📅 Data as of 6 Dec 2026",
+  k1l:"YoY Growth (sales progress)", k1s:"Current net flown rev / 2025 same period",
+  k2l:"2026 Net Flown Revenue", k2s:"932 orders (excl. A/O/X) · as of 12.6",
   k3l:"2025 Base (same period)", k3s:"31 orders",
-  k4l:"T3 achieved · above threshold", k4s:"284,703 ≥ T3 threshold 44,367 SGD",
+  k4l:"T3 achieved · above threshold", k4s:"291,608 ≥ T3 threshold 44,367 SGD",
   gaugeTitle:"🎯 T3 Growth Completion (threshold 150%)",
   gaugeDesc:"Target T3: net flown revenue ≥ 44,367 SGD (YoY growth ≥150%, = 2025 base 29,578 ×150%) · Sales period 15 Sep - 31 Dec 2026",
-  gaugeCenter:['Growth / T3 threshold 150%','Current: T3 achieved','Time progress 71.3%'],
+  gaugeCenter:['Growth / T3 threshold 150%','Current: T3 achieved','Time progress 76.9%'],
   cmpTitle:"📊 2025 vs 2026 Monthly Net Flown Revenue (SGD)",
   cmpCats:['Sep','Oct','Nov','Dec'], cmpBase:'2025 same period', cmpCur:'2026 current',
   bandTitle:"📋 Achievement Band (by YoY growth of net flown revenue)",
   bandHead:['Tier','YoY Growth','SIN origin · First/Business','SIN origin · Premium/Economy','Non-SIN origin'],
   bandNote:"* Payout rate = origin × cabin × tier. Non-SIN origin (via/to SIN) fixed 1%. Current tier highlighted.",
   originTitle:"🧭 Current Origin Structure", originSeries:'Net flown revenue', originSin:'SIN origin', originNon:'Non-SIN origin', originFmt:'{point.name}: {point.y:,.0f} SGD ({point.percentage:.1f}%)',
-  footer:"MU Back-end KPI · Period 2026.9.15-12.31 (by flight date · net flown revenue) · Target T3 YoY growth ≥150% · Excl. A/O/X cabins, infant tickets, NDC(WEBL), charter; G cabin counts revenue but no payout · SGD accounts face value unchanged, CNY accounts CNY×0.194233→SGD (2025 base ×0.184024) · 2026 as of 11.30"
+  footer:"MU Back-end KPI · Period 2026.9.15-12.31 (by flight date · net flown revenue) · Target T3 YoY growth ≥150% · Excl. A/O/X cabins, infant tickets, NDC(WEBL), charter; G cabin counts revenue but no payout · SGD accounts face value unchanged, CNY accounts CNY×0.194726→SGD (2025 base ×0.184024) · 2026 as of 12.6"
  }
 };
 
@@ -120,17 +129,17 @@ function renderCharts(t){
   pane:{center:['50%','58%'],size:'95%',startAngle:-120,endAngle:120,background:{innerRadius:'62%',outerRadius:'100%',shape:'arc',backgroundColor:'#eef2f9'}},
   yAxis:{min:0,max:150,tickPositions:[0,100,110,130,150],labels:{distance:14,style:{fontSize:'10px'}},
     plotBands:[{from:0,to:100,color:'#e5e9f2'},{from:100,to:110,color:'#fde68a'},{from:110,to:130,color:'#93c5fd'},{from:130,to:150,color:'#86efac'}]},
-  series:[{data:[150],animation:false,dataLabels:{format:'<div style="text-align:center"><span style="font-size:26px;font-weight:800;color:#12b886">962.5%</span><br><span style="font-size:12px;color:#5b6b85">'+t.gaugeCenter[0]+'</span><br><span style="font-size:11px;color:#94a3b8">'+t.gaugeCenter[1]+'</span><br><span style="font-size:11px;color:#f59e0b;font-weight:700">'+t.gaugeCenter[2]+'</span></div>'},
+  series:[{data:[150],animation:false,dataLabels:{format:'<div style="text-align:center"><span style="font-size:26px;font-weight:800;color:#12b886">985.9%</span><br><span style="font-size:12px;color:#5b6b85">'+t.gaugeCenter[0]+'</span><br><span style="font-size:11px;color:#94a3b8">'+t.gaugeCenter[1]+'</span><br><span style="font-size:11px;color:#f59e0b;font-weight:700">'+t.gaugeCenter[2]+'</span></div>'},
     tooltip:{valueSuffix:'%'}}],
   plotOptions:{solidgauge:{animation:false,rounded:true,innerRadius:'62%',dataLabels:{y:14,borderWidth:0,useHTML:true}}}});
  // 月度对比
  Highcharts.chart('cmp',{chart:{type:'column',height:260,animation:false},title:null,credits:{enabled:false},
   xAxis:{categories:t.cmpCats},yAxis:{min:0,title:{text:'SGD'}},
-  series:[{name:t.cmpBase,data:[0, 11407.83, 6129.29, 12041.19],color:'#8b5cf6'},{name:t.cmpCur,data:[25356.15, 85922.29, 69570.67, 23956.24],color:'#f59e0b'}],
+  series:[{name:t.cmpBase,data:[0, 11407.83, 6129.29, 12041.19],color:'#8b5cf6'},{name:t.cmpCur,data:['2026-09','2026-10','2026-11','2026-12'].map(function(k){return MU.byMonthCur[k]||0;}),color:'#f59e0b'}],
   plotOptions:{column:{borderRadius:4,animation:false}}});
  // 始发结构饼
  Highcharts.chart('origin',{chart:{type:'pie',height:260,animation:false},title:null,credits:{enabled:false},tooltip:{enabled:false},
-  series:[{name:t.originSeries,animation:false,data:[{name:t.originSin,y:148615.15,color:'#5083fb'},{name:t.originNon,y:56190.2,color:'#f59e0b'}],
+  series:[{name:t.originSeries,animation:false,data:[{name:t.originSin,y:MU.sin,color:'#5083fb'},{name:t.originNon,y:MU.nonsin,color:'#f59e0b'}],
     dataLabels:{format:t.originFmt,style:{fontSize:'11px'}}}]});
 }
 
@@ -142,6 +151,40 @@ function renderBand(t){
    tb.appendChild(tr);});
 }
 
+
+var FL_I18N={"zh": {"flTitle": "🛫 实际航司结算进度（仅已起飞）", "flDesc": "只算首段起飞日期在 9.15–12.31 内、且截至 12.6 已起飞的票（未起飞不计入）· 排除A/O/X舱 · 与上方「销售进度」（含已出票未起飞）对照", "l1": "已起飞净飞行收入", "l2": "已起飞同比增长率", "l3": "已起飞 vs T3 门槛", "l4": "已出票未起飞", "s1": "805单 · 占销售进度 85.1%", "s2": "已起飞收入 / 2025同期 29,578", "s3": "T3门槛 44,367 SGD", "s4": "127单 · 12.7–12.31 起飞", "cmpT": "销售进度 vs 已起飞（按出票月，SGD）", "sale": "销售进度（含未起飞）", "flown": "已起飞（结算）", "barT": "收入构成（SGD）", "bFl": "已起飞", "bUn": "已出票未起飞", "bSin": "SIN始发", "bNon": "非SIN始发", "ok": "✅ 已达 T3", "no": "未达 T3", "cats": ["9月", "10月", "11月", "12月"]}, "en": {"flTitle": "🛫 Airline Settlement Progress (flown only)", "flDesc": "Only tickets with first-segment departure in 9.15–12.31 AND already flown by Dec 6 (unflown excluded) · excl. A/O/X · compare with sales progress above (incl. issued-not-flown)", "l1": "Flown Net Revenue", "l2": "Flown YoY Growth", "l3": "Flown vs T3 threshold", "l4": "Issued, not yet flown", "s1": "805 orders · 85.1% of sales progress", "s2": "Flown rev / 2025 base 29,578", "s3": "T3 threshold 44,367 SGD", "s4": "127 orders · depart Dec 7–31", "cmpT": "Sales vs Flown (by issue month, SGD)", "sale": "Sales (incl. unflown)", "flown": "Flown (settlement)", "barT": "Revenue Breakdown (SGD)", "bFl": "Flown", "bUn": "Issued, not flown", "bSin": "SIN origin", "bNon": "Non-SIN origin", "ok": "✅ T3 achieved", "no": "Below T3", "cats": ["Sep", "Oct", "Nov", "Dec"]}};
+function renderFlown(lang){var t=FL_I18N[lang==='en'?'en':'zh'],F=MU.flown;if(!F)return;
+ var fm=function(v){return Math.round(v).toLocaleString('en-US');};
+ g('flTitle').textContent=t.flTitle;g('flDesc').textContent=t.flDesc;
+ var ok=F.rev>=MU.need_rev_t3;
+ g('flKpis').innerHTML=[[t.l2,F.growth+'%',t.s2,'#f59e0b','color:#12b886'],[t.l1,fm(F.rev)+' <span style="font-size:12px">SGD</span>',t.s1,'#5083fb',''],[t.l4,fm(F.unflown_rev)+' <span style="font-size:12px">SGD</span>',t.s4,'#94a3b8',''],[t.l3,(ok?'+':'')+fm(F.rev-MU.need_rev_t3),(ok?t.ok:t.no)+' · '+t.s3,'#12b886',ok?'color:#12b886':'color:#ef4444']]
+  .map(function(k){return '<div class="kpi" style="--c:'+k[3]+'"><div class="l">'+k[0]+'</div><div class="v" style="'+k[4]+'">'+k[1]+'</div><div class="s">'+k[2]+'</div></div>';}).join('');
+
+ var fz=lang==='en';g('fgT').textContent=fz?'Flown Growth vs T3 threshold (150%)':'已起飞 同比增长率 vs T3门槛(150%)';
+ g('fgD').textContent=(fz?'Flown net revenue ':'已起飞净飞行收入 ')+fm(F.rev)+' / '+(fz?'T3 needs ':'T3 需达 ')+fm(MU.need_rev_t3)+' SGD'+(fz?' · flown only (1st seg ≤ Dec 6)':' · 仅首段已起飞（≤12.6）');
+ Highcharts.chart('fgMU',{chart:{type:'solidgauge',height:260,backgroundColor:'transparent',animation:false},tooltip:{enabled:false},title:null,credits:{enabled:false},
+  pane:{center:['50%','58%'],size:'95%',startAngle:-120,endAngle:120,background:{innerRadius:'62%',outerRadius:'100%',shape:'arc',backgroundColor:'#eef2f9'}},
+  yAxis:{min:0,max:150,tickPositions:[0,100,110,130,150],labels:{distance:14,style:{fontSize:'10px'}},plotBands:[{from:0,to:100,color:'#e5e9f2'},{from:100,to:110,color:'#fde68a'},{from:110,to:130,color:'#93c5fd'},{from:130,to:150,color:'#86efac'}],plotLines:[{value:Math.min(MU.tp*1.5,150),color:'#f59e0b',width:3,zIndex:6}]},
+  series:[{data:[Math.min(F.growth,150)],animation:false,dataLabels:{format:'<div style="text-align:center"><span style="font-size:26px;font-weight:800;color:#12b886">'+F.growth+'%</span><br><span style="font-size:12px;color:#5b6b85">'+fm(F.rev)+' / '+fm(MU.need_rev_t3)+'</span><br><span style="font-size:11px;color:'+(ok?'#12b886':'#ef4444')+'">'+(ok?t.ok:t.no)+'</span></div>'}}],
+  plotOptions:{solidgauge:{animation:false,rounded:true,innerRadius:'62%',dataLabels:{y:14,borderWidth:0,useHTML:true}}}});
+ var ks=['2026-09','2026-10','2026-11','2026-12'];
+ Highcharts.chart('flCmp',{chart:{type:'column',height:260,animation:false},title:{text:t.cmpT,style:{fontSize:'13px'}},credits:{enabled:false},xAxis:{categories:t.cats},yAxis:{min:0,title:{text:'SGD'}},tooltip:{shared:true,valueDecimals:0,valueSuffix:' SGD'},
+  series:[{name:t.sale,data:ks.map(function(k){return F.issueSale[k]||0;}),color:'#f59e0b',animation:false},{name:t.flown,data:ks.map(function(k){return F.issueFlown[k]||0;}),color:'#12b886',animation:false}],
+  plotOptions:{column:{borderRadius:4,animation:false}}});
+ Highcharts.chart('flBar',{chart:{type:'bar',height:260,animation:false},title:{text:t.barT,style:{fontSize:'13px'}},credits:{enabled:false},xAxis:{categories:[t.bFl,t.bUn]},yAxis:{min:0,title:{text:'SGD'},reversedStacks:false},
+  plotOptions:{bar:{stacking:'normal',animation:false,dataLabels:{enabled:true,formatter:function(){return this.y?fm(this.y):'';}}}},
+  series:[{name:t.bSin,data:[F.sin,Math.max(0,MU.sin-F.sin)],color:'#5083fb',animation:false},{name:t.bNon,data:[F.nonsin,Math.max(0,MU.nonsin-F.nonsin)],color:'#f59e0b',animation:false}]});}
+
+var FL_RC={"zh": {"rT": "🧾 销售进度 vs 已起飞 对账（按出票月）", "rH": ["出票月", "销售进度(SGD)", "单数", "已起飞(SGD)", "单数", "未起飞差额(SGD)", "单数", "已起飞占比"], "tot": "合计", "sinR": "其中 SIN 始发", "nonR": "其中 非SIN 始发", "chk": "✅ 校验：已起飞 + 未起飞 = 销售进度（金额、单数均 0 差额）", "mon": {"2026-09": "9月", "2026-10": "10月", "2026-11": "11月", "2026-12": "12月"}}, "en": {"rT": "🧾 Sales vs Flown Reconciliation (by issue month)", "rH": ["Issue month", "Sales (SGD)", "Orders", "Flown (SGD)", "Orders", "Unflown gap (SGD)", "Orders", "Flown %"], "tot": "Total", "sinR": "of which SIN origin", "nonR": "of which non-SIN origin", "chk": "✅ Check: flown + unflown = sales (amount & orders, 0 difference)", "mon": {"2026-09": "Sep", "2026-10": "Oct", "2026-11": "Nov", "2026-12": "Dec"}}};
+function renderRecon(lang){var t=FL_RC[lang==='en'?'en':'zh'],F=MU.flown,el=g('flRecon');if(!F||!el)return;
+ var fm=function(v){return Math.round(v).toLocaleString('en-US');},pc=function(a,b){return b?(a/b*100).toFixed(1)+'%':'–';};
+ var row=function(lb,s,sn,f,fn,st){var gp=s-f,gn=sn-fn;return '<tr style="'+(st||'')+'"><td style="text-align:left">'+lb+'</td><td>'+fm(s)+'</td><td>'+(sn==null?'':fm(sn))+'</td><td style="color:#0d9f5f">'+fm(f)+'</td><td>'+(fn==null?'':fm(fn))+'</td><td style="color:'+(gp>0.5?'#e04646':'#64748b')+';font-weight:700">'+(gp>0.5?'-':'')+fm(gp)+'</td><td>'+(sn==null?'':fm(gn))+'</td><td>'+pc(f,s)+'</td></tr>';};
+ var h='<div style="font-weight:700;color:#152237;margin-bottom:6px">'+t.rT+'</div><table class="dt" style="width:100%;font-size:12.5px"><thead><tr>'+t.rH.map(function(x,i){return '<th'+(i?'':' style="text-align:left"')+'>'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+ var S=0,SN=0,Fv=0,FN=0;Object.keys(F.issueSale).sort().forEach(function(k){var s=F.issueSale[k],f=F.issueFlown[k]||0,sn=F.issueN[k],fn=F.issueNF[k]||0;S+=s;SN+=sn;Fv+=f;FN+=fn;h+=row(t.mon[k]||k,s,sn,f,fn);});
+ h+=row(t.tot,S,SN,Fv,FN,'font-weight:800;background:#eef4ff;border-top:2px solid #cbd5e1');
+ h+=row(t.sinR,MU.sin,null,F.sin,null,'background:#f8fafc');h+=row(t.nonR,MU.nonsin,null,F.nonsin,null,'background:#f8fafc');
+ var ok=Math.abs(S-MU.rev_cur)<1&&Math.abs(Fv-F.rev)<1&&SN===MU.orders_cur&&FN===F.orders;
+ h+='</tbody></table><div style="font-size:11.5px;color:'+(ok?'#0d9f5f':'#e04646')+';margin-top:6px">'+(ok?t.chk:'⚠ mismatch')+'</div>';el.innerHTML=h;}
 function applyLang(lang){
  CURLANG=(lang==='en')?'en':'zh';
  var t=I18N[CURLANG];
@@ -151,6 +194,7 @@ function applyLang(lang){
  g('hero-badge').textContent=t.heroBadge;
  g('asOfBadge').textContent=t.asOf;
  g('rateBadge').innerHTML='<span style="font-size:inherit">✅</span> '+t.rateBadge;
+ g('saleHead').textContent=CURLANG==='en'?'📈 Sales Progress (incl. issued, not yet flown)':'📈 销售进度（含已出票未起飞）';
  g('k1l').textContent=t.k1l; g('k1s').textContent=t.k1s;
  g('k2l').textContent=t.k2l; g('k2s').textContent=t.k2s;
  g('k3l').textContent=t.k3l; g('k3s').textContent=t.k3s;
@@ -166,6 +210,7 @@ function applyLang(lang){
  g('langEn').classList.toggle('active',CURLANG==='en');
  renderBand(t);
  renderCharts(t);
+ renderFlown(CURLANG);
 }
 
 g('langZh').addEventListener('click',function(){applyLang('zh');});
@@ -176,4 +221,10 @@ window.addEventListener('message',function(ev){if(ev.data&&ev.data.lang){applyLa
 (function(){try{if(window.self!==window.top)document.body.classList.add('in-iframe');}catch(e){document.body.classList.add('in-iframe');}})();
 applyLang('zh');
 </script>
+<script>(function(){var P={"zh": {"t": "📜 MU 东方航空后返政策要求", "h": ["档位", "同比增长率", "本期净飞行收入需达", "SIN始发 头等/商务", "SIN始发 高端/经济", "非SIN始发"], "r": [["T0", "100% – 110%", "29,578 – 32,536", "2.00%", "1.00%", "1.00%"], ["T1", "110% – 130%", "32,536 – 38,452", "3.00%", "2.50%", "1.00%"], ["T2", "130% – 150%", "38,452 – 44,367", "4.00%", "3.00%", "1.00%"], ["T3", "≥ 150%", "≥ 44,367", "4.50%", "3.50%", "1.00%"]], "n": "起飞日期（首段）2026年9月15日 ~ 2026年12月31日 · 2025同期基数 29,578 SGD · 781票号，承运/销售航司 MU 或 FM · 排除 A/O/X 舱、婴儿票、NDC(WEBL)、包机；G舱计收入不返点 · 📈 销售进度=含已出票未起飞；🛫 结算进度=仅首段已起飞"}, "en": {"t": "📜 MU China Eastern Incentive Policy", "h": ["Tier", "YoY growth", "Net flown revenue needed", "SIN First/Business", "SIN Premium/Economy", "non-SIN"], "r": [["T0", "100% – 110%", "29,578 – 32,536", "2.00%", "1.00%", "1.00%"], ["T1", "110% – 130%", "32,536 – 38,452", "3.00%", "2.50%", "1.00%"], ["T2", "130% – 150%", "38,452 – 44,367", "4.00%", "3.00%", "1.00%"], ["T3", "≥ 150%", "≥ 44,367", "4.50%", "3.50%", "1.00%"]], "n": "Departure (1st seg) 15 Sep 2026 ~ 31 Dec 2026 · 2025 base 29,578 SGD · 781 tickets, MU or FM carrier · excl. A/O/X, infant, NDC (WEBL), charter; G counts revenue, no payout · 📈 Sales = incl. issued-not-flown; 🛫 Settlement = flown only"}};function en(){var l=(document.documentElement.lang||"").toLowerCase();if(l.indexOf("en")===0)return true;try{if(typeof LANG!=="undefined")return LANG==="en";}catch(e){}try{if(typeof CURLANG!=="undefined")return CURLANG==="en";}catch(e){}try{if(typeof zh!=="undefined"&&typeof zh==="boolean")return !zh;}catch(e){}return false;}
+function r(){var el=document.getElementById("policyBox");if(!el)return;var p=P[en()?"en":"zh"];
+var h='<div style="font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:8px">'+p.t+'</div><div style="overflow-x:auto"><table class="dt" style="width:100%;font-size:13px"><thead><tr>'+p.h.map(function(x){return '<th style="text-align:left">'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+p.r.forEach(function(x){h+='<tr>'+x.map(function(c,i){return '<td style="text-align:left;'+(i===0?'font-weight:700;color:#152237':'')+(/%$/.test(c)?';color:#0d9f5f;font-weight:800':'')+(/不返点|no rebate/.test(c)?';color:#d97706':'')+'">'+c+'</td>';}).join('')+'</tr>';});
+el.innerHTML=h+'</tbody></table></div><div style="font-size:11.5px;color:#64748b;margin-top:6px">'+p.n+'</div>';}
+r();window.addEventListener("message",function(){setTimeout(r,80);});document.addEventListener("click",function(){setTimeout(r,80);});})();</script>
 </body></html>

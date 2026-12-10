@@ -82,13 +82,15 @@ table.dt td{padding:9px 12px;border-bottom:1px solid #eef1f6;font-family:var(--m
 .in-iframe .hero .asof-badge,.in-iframe .asof-badge{display:inline-flex!important}
 </style></head><body>
 <div class="hero"><div class="hero-in"><div class="logo"><span style="font-size:inherit">⚡</span></div>
-<div><h1>NX 澳门航空 · 后返 KPI 完成进度</h1><div class="sub">目标 17,995 SGD (T1) · 旅行期 2026.10.1-12.31 · 截止 11.30</div></div>
-<span class="asof-badge" id="asOfBadge"></span><span class="rate-badge" id="rateBadge"><span style="font-size:inherit">✅</span> CNY→SGD 0.194233</span><div class="badge"><span style="font-size:inherit">ℹ️</span> 基本持平</div></div></div>
+<div><h1>NX 澳门航空 · 后返 KPI 完成进度</h1><div class="sub">目标 17,995 SGD (T1) · 旅行期 2026.10.1-12.31 · 截止 12.6</div></div>
+<span class="asof-badge" id="asOfBadge"></span><span class="rate-badge" id="rateBadge"><span style="font-size:inherit">✅</span> CNY→SGD 0.194726</span><div class="badge"><span style="font-size:inherit">ℹ️</span> 基本持平</div></div></div>
 <div class="wrap">
+<div id="policyBox" style="background:linear-gradient(135deg,#f5f8ff,#fff);border:1px solid #c7d7fb;border-left:5px solid #5083fb;border-radius:14px;padding:14px 20px;margin:0 0 18px"></div>
+<div id="saleHead" style="font-size:15px;font-weight:800;color:#152237;margin:4px 0 10px;padding-left:10px;border-left:4px solid #f59e0b"></div>
 <div class="kpis" id="kpis"></div>
     <div id="w3box" style="background:linear-gradient(135deg,#f8fafc,#fff);border:2px solid #12b886;border-radius:14px;padding:16px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div>
-        <div id="w3-title" style="font-size:13px;color:#5b6b85;font-weight:600">📅 本周完成（11.23-11.30）</div>
+        <div id="w3-title" style="font-size:13px;color:#5b6b85;font-weight:600">📅 本周完成（11/30-12/06）</div>
         <div id="w3-amount" style="font-size:28px;font-weight:800;color:#94a3b8;font-family:DIN,monospace;margin-top:4px">0 <span style="font-size:13px;color:#5b6b85">SGD</span></div>
       </div>
       <div style="text-align:right">
@@ -102,12 +104,42 @@ table.dt td{padding:9px 12px;border-bottom:1px solid #eef1f6;font-family:var(--m
   <div class="card col-6"><h3><span style="font-size:inherit">📊</span> 按销售月完成</h3><div id="c1" class="chart"></div></div>
   <div class="card col-12"><h3><span style="font-size:inherit">📋</span> 剩余分解 · 每月/每周需完成</h3><div style="overflow-x:auto"><table class="dt" id="tbl"></table></div></div>
 </div>
-<div class="footer">NX后返KPI · Q4旅行期10.1-12.31(按飞行日期) · 目标T1 17,995 SGD · 三档累进1.0%/1.5%/3.0% · 排除I/X/K舱 · 携程/去哪/同程CNY×0.194233→SGD · 新币账户直接取值</div>
+<div class="card" id="flownCard" style="margin:18px 0"><h3 id="flTitle"></h3><div class="desc" id="flDesc"></div>
+ <div class="kpis" id="flKpis" style="margin:10px 0"></div>
+ <div class="grid" style="margin-top:0;margin-bottom:14px"><div class="card col-12" style="box-shadow:none;border:1px solid #eef1f6"><h3><span style="font-size:inherit">🎯</span> <span id="fgt1"></span></h3><div class="desc" id="fgd1"></div><div id="fg1" class="chart"></div></div></div>
+ <div id="rbBox" style="margin:4px 0 14px"></div>
+ <div class="grid" style="margin-top:0"><div class="card col-6" style="box-shadow:none;border:1px solid #eef1f6"><div id="flCmp" class="chart"></div></div>
+ <div class="card col-6" style="box-shadow:none;border:1px solid #eef1f6"><div id="flBar" class="chart"></div></div></div></div>
+<div class="footer">NX后返KPI · Q4旅行期10.1-12.31(按飞行日期) · 目标T1 17,995 SGD · 三档累进1.0%/1.5%/3.0% · 排除I/X/K舱 · 携程/去哪/同程CNY×0.194726→SGD · 新币账户直接取值</div>
 </div>
-<script>window.NXKPI = {"target": 17995, "done": 18668.83, "remain": 0, "done_pct": 103.7, "tp": 66.3, "perMonth": 0, "perWeek": 0, "remDays": 31, "remWeeks": 4.4, "byMonth": {"2026-10": 1657.13, "2026-11": 8620.45, "2026-12": 8391.25}, "byWeek": {"10/01-10/04": 0.0, "10/05-10/11": 0.0, "10/12-10/18": 0.0, "10/19-10/25": 940.8, "10/26-11/01": 1276.89, "11/02-11/08": 3717.81, "11/09-11/15": 908.23, "11/16-11/22": 1062.26, "11/23-11/29": 237.16, "11/30-12/06": 3674.31, "12/07-12/13": 1823.27, "12/14-12/20": 3232.62, "12/21-12/27": 1795.49, "12/28-12/31": 0.0}, "weekList": ["10/01-10/04", "10/05-10/11", "10/12-10/18", "10/19-10/25", "10/26-11/01", "11/02-11/08", "11/09-11/15", "11/16-11/22", "11/23-11/29", "11/30-12/06", "12/07-12/13", "12/14-12/20", "12/21-12/27", "12/28-12/31"], "remMonths": ["12月"], "monDays": [31], "period": "2026.10.1-12.31", "today": "2026-12-02", "w3": {"amount": 8084.17, "orders": 17}, "w3label": "11/23-11/30", "status": "ahead", "gap": 37.4, "tiers": [{"tier": "T1", "target": 17995, "target_mop": 113750, "rate": 0.01}, {"tier": "T2", "target": 23135, "target_mop": 146250, "rate": 0.015}, {"tier": "T3", "target": 51410, "target_mop": 325000, "rate": 0.03}], "targetTier": "T1", "progressive": true, "meta": {"rate": 0.194233, "asOf": "11.30", "totalRows": 47, "currency": "SGD", "note": "Q4 travel period 10.1-12.31, by first-segment flight date (incl. issued not yet flown), excl I/X/K, prog. payout"}};</script>
+<script>window.NXKPI = {"target": 17995, "done": 25649.0, "remain": 0, "done_pct": 142.5, "tp": 72.8, "perMonth": 0, "perWeek": 0, "remDays": 25, "remWeeks": 3.6, "byMonth": {"2026-10": 1658.95, "2026-11": 8642.33, "2026-12": 15347.72}, "byWeek": {"10/01-10/04": 0.0, "10/05-10/11": 0.0, "10/12-10/18": 0.0, "10/19-10/25": 940.8, "10/26-11/01": 1280.13, "11/02-11/08": 3727.25, "11/09-11/15": 910.54, "11/16-11/22": 1064.96, "11/23-11/29": 237.76, "11/30-12/06": 4032.0, "12/07-12/13": 4234.51, "12/14-12/20": 5815.3, "12/21-12/27": 3048.63, "12/28-12/31": 357.13}, "weekList": ["10/01-10/04", "10/05-10/11", "10/12-10/18", "10/19-10/25", "10/26-11/01", "11/02-11/08", "11/09-11/15", "11/16-11/22", "11/23-11/29", "11/30-12/06", "12/07-12/13", "12/14-12/20", "12/21-12/27", "12/28-12/31"], "remMonths": ["12月"], "monDays": [25], "period": "2026.10.1-12.31", "today": "2026-12-06", "w3": {"amount": 9079.1, "orders": 25}, "w3label": "11/30-12/06", "status": "ahead", "gap": 69.7, "tiers": [{"tier": "T1", "target": 17995, "target_mop": 113750, "rate": 0.01}, {"tier": "T2", "target": 23135, "target_mop": 146250, "rate": 0.015}, {"tier": "T3", "target": 51410, "target_mop": 325000, "rate": 0.03}], "targetTier": "T1", "progressive": true, "meta": {"rate": 0.194726, "asOf": "12.6", "totalRows": 66, "currency": "SGD", "note": "Q4 travel period 10.1-12.31, by first-segment flight date (incl. issued not yet flown), excl I/X/K, prog. payout"}, "flown": {"rev": 12193.43, "orders": 33, "unflown_rev": 13455.57, "unflown_orders": 33, "flown_pct": 47.5, "done_pct": 67.8, "issueSale": {"2026-10": 7195.2, "2026-11": 11518.63, "2026-12": 6935.17}, "issueFlown": {"2026-10": 7041.57, "2026-11": 4803.5, "2026-12": 348.36}, "issueN": {"2026-10": 18, "2026-11": 29, "2026-12": 19}, "issueNF": {"2026-10": 17, "2026-11": 15, "2026-12": 1}, "asOf": "2026-12-06"}, "rebate": {"sale": {"base": 25649.0, "tier": "T2", "payout": 332.47}, "flown": {"base": 12193.43, "tier": null, "payout": 0.0}}, "reachedTier": "T2"};</script>
 <script>
 var LANG='zh';
 window.LANG=LANG;
+
+function renderFlown(){var D=window.NXKPI,F=D.flown,RB=D.rebate,zh=LANG!=='en',EN=!zh;if(!F)return;
+ var fmt=function(n){return Highcharts.numberFormat(n,0,'.',',');},fmt1=function(n){return Highcharts.numberFormat(n,1,'.',',');},g=function(i){return document.getElementById(i);};
+ var tierOf=function(v){var r='—';D.tiers.forEach(function(t){if(v>=t.target)r=t.tier;});return r;};
+ g('saleHead').textContent=EN?'📈 Sales Progress (incl. issued, not yet flown)':'📈 销售进度（含已出票未起飞）';
+ g('flTitle').textContent=EN?'🛫 Airline Settlement Progress (flown only)':'🛫 实际航司结算进度（仅已起飞）';
+ g('flDesc').textContent=EN?'Same basis as sales progress, but only tickets whose first segment departed by Dec 6; unflown excluded':'在销售进度口径上，只算首段起飞日期 ≤ 12.6（已起飞）的票，未起飞不计入 · 与上方「销售进度」对照';
+ var card=function(l,v,s,c,vs){return '<div class="kpi" style="--c:'+c+'"><div class="l">'+l+'</div><div class="v" style="'+(vs||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';};
+ var ft=tierOf(F.rev);
+ g('flKpis').innerHTML=[card(EN?'Flown Completion (vs T1)':'已起飞完成率（对 T1）',fmt1(F.rev/D.target*100)+'%',fmt(F.rev)+' / '+fmt(D.target)+' SGD','#12b886'),
+  card(EN?'Flown Revenue':'已起飞收入',fmt(F.rev)+' <span class="u">SGD</span>',F.orders+(EN?' orders · ':' 单 · 占销售进度 ')+F.flown_pct+'%','#5083fb'),
+  card(EN?'Issued, not yet flown':'已出票未起飞',fmt(F.unflown_rev)+' <span class="u">SGD</span>',F.unflown_orders+(EN?' orders · depart Dec 7–31':' 单 · 12.7–12.31 起飞'),'#94a3b8'),
+  card(EN?'Flown tier reached':'已起飞 达成档位',ft,(ft==='—'?(EN?'below T1 17,995 · short ':'未达 T1 17,995 · 还差 ')+fmt(17995-F.rev):(EN?'tier reached':'已达档')),'#f59e0b','color:'+(ft==='—'?'#ef4444':'#12b886'))].join('');
+ g('fgt1').textContent=EN?'Flown Target Progress (T1)':'已起飞目标完成（T1）';
+ g('fgd1').textContent=(EN?'Target T1 ':'目标 T1 ')+fmt(D.target)+' SGD'+(EN?' · flown only (1st seg ≤ Dec 6)':' · 仅首段已起飞（≤12.6）');
+ var p=F.rev/D.target*100,col=p>=100?'#12b886':'#5083fb';
+ Highcharts.chart('fg1',{chart:{type:'solidgauge',backgroundColor:'transparent',height:240,animation:false},title:null,credits:{enabled:false},pane:{center:['50%','60%'],size:'100%',startAngle:-120,endAngle:120,background:{innerRadius:'62%',outerRadius:'100%',shape:'arc',backgroundColor:'#eef1f6',borderWidth:0}},yAxis:{min:0,max:100,lineWidth:0,tickPositions:[],labels:{enabled:false},plotLines:[{value:D.tp,color:'#f59e0b',width:3,zIndex:6}]},tooltip:{enabled:false},plotOptions:{solidgauge:{animation:false,dataLabels:{y:-22,borderWidth:0,useHTML:true,format:'<div style="text-align:center"><div style="font-size:28px;font-weight:800;color:'+col+';font-family:DIN,monospace">'+fmt1(p)+'%</div><div style="font-size:11px;color:#5b6b85">'+fmt(F.rev)+' / '+fmt(D.target)+'</div><div style="font-size:10px;color:#f59e0b;margin-top:4px">'+(EN?'Time ':'时间进度 ')+fmt1(D.tp)+'%</div></div>'},rounded:true}},series:[{animation:false,data:[{y:Math.min(p,100),color:col,radius:'100%',innerRadius:'62%'}]}]});
+ if(RB){var row=function(lb,r){return '<tr><td style="text-align:left;font-weight:600">'+lb+'</td><td>'+fmt(r.base)+'</td><td style="font-weight:700">'+(r.tier||'—')+'</td><td style="color:#0d9f5f;font-weight:800">'+fmt(r.payout)+'</td><td style="color:#64748b">'+(r.base>=17995?'':((EN?'short of T1 ':'距 T1 还差 ')+fmt(17995-r.base)))+'</td></tr>';};
+  g('rbBox').innerHTML='<div style="font-weight:700;color:#152237;margin-bottom:6px">'+(EN?'💰 Estimated Rebate (progressive 1.0% / 1.5% / 3.0%)':'💰 预计后返（累进 1.0% / 1.5% / 3.0%）')+'</div><table class="dt" style="width:100%;font-size:12.5px"><thead><tr><th style="text-align:left"></th><th>'+(EN?'Eligible revenue':'合格收入')+'</th><th>'+(EN?'Tier':'档位')+'</th><th>'+(EN?'Rebate':'后返')+'</th><th></th></tr></thead><tbody>'+row(EN?'On sales progress':'按销售进度',RB.sale)+row(EN?'On flown (settlement)':'按已起飞（结算）',RB.flown)+'</tbody></table><div style="font-size:11px;color:#94a3b8;margin-top:4px">'+(EN?'Progressive: 17,995×1.0% + (amount above T1 up to T2)×1.5% + (above T2 up to T3)×3.0% · min payout MOP > 50 · SGD':'累进：17,995×1.0% + T1~T2 区间×1.5% + T2~T3 区间×3.0% · 最低返点 MOP > 50 · SGD')+'</div>';}
+ var ks=Object.keys(F.issueSale).sort();
+ Highcharts.chart('flCmp',{chart:{type:'column',height:280,backgroundColor:'transparent',animation:false},title:{text:EN?'Sales vs Flown (by issue month, SGD)':'销售进度 vs 已起飞（按出票月，SGD）',style:{fontSize:'13px'}},credits:{enabled:false},xAxis:{categories:ks.map(function(m){return m.slice(2).replace('-','/');})},yAxis:{min:0,title:{text:'SGD'}},tooltip:{shared:true,valueDecimals:0,valueSuffix:' SGD'},
+  series:[{name:EN?'Sales (incl. unflown)':'销售进度（含未起飞）',data:ks.map(function(k){return F.issueSale[k]||0;}),color:'#f59e0b',animation:false},{name:EN?'Flown (settlement)':'已起飞（结算）',data:ks.map(function(k){return F.issueFlown[k]||0;}),color:'#12b886',animation:false}],plotOptions:{column:{borderRadius:3,animation:false}}});
+ Highcharts.chart('flBar',{chart:{type:'bar',height:280,backgroundColor:'transparent',animation:false},title:{text:EN?'Revenue Breakdown (SGD)':'收入构成（SGD）',style:{fontSize:'13px'}},credits:{enabled:false},xAxis:{categories:[EN?'Flown':'已起飞',EN?'Issued, not flown':'已出票未起飞']},yAxis:{min:0,title:{text:'SGD'}},legend:{enabled:false},
+  plotOptions:{bar:{animation:false,dataLabels:{enabled:true,formatter:function(){return fmt(this.y);}}}},series:[{name:'SGD',data:[{y:F.rev,color:'#12b886'},{y:F.unflown_rev,color:'#94a3b8'}],animation:false}]});}
 function boot(){if(typeof Highcharts==='undefined')return setTimeout(boot,60);init();}
 function init(){var D=window.NXKPI,fmt=function(n){return Highcharts.numberFormat(n,0,'.',',');},fmt1=function(n){return Highcharts.numberFormat(n,1,'.',',');};
 var zh=LANG==='zh';
@@ -116,9 +148,9 @@ var g1Desc=document.querySelector('#g1').parentElement.querySelector('.desc');if
 document.querySelector('#c1').parentElement.querySelector('h3').innerHTML='<span style="font-size:inherit">\ud83d\udcca</span> '+(zh?'\u6309\u9500\u552e\u6708\u5b8c\u6210':'Monthly Completion');
 document.querySelector('#tbl').parentElement.parentElement.querySelector('h3').innerHTML='<span style="font-size:inherit">\ud83d\udccb</span> '+(zh?'\u5269\u4f59\u5206\u89e3 \u00b7 \u6bcf\u6708/\u6bcf\u5468\u9700\u5b8c\u6210':'Remaining Breakdown \u00b7 Monthly/Weekly Target');
 document.getElementById('kpis').innerHTML=[
-  {l:zh?'\u5df2\u5b8c\u6210':'Done',c:'#12b886',v:fmt(D.done),s:(zh?'\u5360\u76ee\u6807 ':'of target ')+fmt1(D.done_pct)+'%'},
+  {l:zh?'已完成（销售进度）':'Done (sales)',c:'#12b886',v:fmt(D.done),s:(zh?'占 T1 目标 ':'of T1 ')+fmt1(D.done_pct)+'% · '+(zh?'已达 T2':'T2 reached')},
   {l:zh?'\u5269\u4f59':'Remaining',c:'#ef4444',v:fmt(D.remain),s:(zh?'\u5f85\u5b8c\u6210 ':'to go ')+fmt1(100-D.done_pct)+'%'},
-  {l:zh?'\u6bcf\u6708\u9700\u5b8c\u6210':'Monthly Target',c:'#5083fb',v:fmt(D.perMonth),s:zh?'\u5269\u4f592\u4e2a\u6708\u6bb5\u5747\u5206':'Split across remaining months'},
+  {l:zh?'\u6bcf\u6708\u9700\u5b8c\u6210':'Monthly Target',c:'#5083fb',v:fmt(D.perMonth),s:zh?'12月剩余 '+D.remDays+' 天':'Rest of Dec, '+D.remDays+' days'},
   {l:zh?'\u6bcf\u5468\u9700\u5b8c\u6210':'Weekly Target',c:'#f59e0b',v:fmt(D.perWeek),s:(zh?'\u5269\u4f59':'Remaining ')+fmt1(D.remWeeks)+(zh?'\u5468':' weeks')}
 ].map(function(x){return '<div class="kpi" style="--c:'+x.c+'"><div class="l">'+x.l+'</div><div class="v">'+x.v+' <span class="u">SGD</span></div><div class="s">'+x.s+'</div></div>';}).join('');
 var _gc=D.done_pct>=D.tp?'#12b886':'#f59e0b';
@@ -141,10 +173,11 @@ var footEl=document.querySelector('.footer');if(footEl)footEl.textContent=zh?'NX
   var wkTarget=D.perWeek||0;
   var w3pct=wkTarget>0?Math.round(w3.amount/wkTarget*1000)/10:0;
   var w3color=w3.amount>0?'#12b886':'#94a3b8';
-  var _t=document.getElementById('w3-title');if(_t)_t.textContent=(zh?'📅 本周完成（11.23-11.30）':'📅 This Week (11.23-11.30)');
+  var _t=document.getElementById('w3-title');if(_t)_t.textContent=(zh?'📅 本周完成（'+D.w3label+'）':'📅 This Week ('+D.w3label+')');
   var _a=document.getElementById('w3-amount');if(_a){_a.innerHTML=fmt(w3.amount)+' <span style="font-size:13px;color:#5b6b85">SGD</span>';_a.style.color=w3color;}
   var _tg=document.getElementById('w3-target');if(_tg)_tg.textContent=(zh?'周目标 ':'Wk target ')+fmt(wkTarget);
   var _p=document.getElementById('w3-pct');if(_p){_p.textContent=w3pct+'%';_p.style.color=w3color;}
+  try{renderFlown();}catch(e){console.error(e);}
   var _n=document.getElementById('w3-note');if(_n)_n.textContent=w3.orders>0?(w3.orders+(zh?'单':' orders')+(w3.amount>=wkTarget?(zh?' · 达标':' · Met'):(zh?' · 未达标':' · Below'))):(zh?'本周无出票':'No tickets this week');
 }
 window.addEventListener('message',function(e){
@@ -157,4 +190,10 @@ window.addEventListener('message',function(e){
 boot();
 </script><script>(function(){try{if(window.self!==window.top)document.body.classList.add('in-iframe');}catch(e){document.body.classList.add('in-iframe');}})();</script>
 <script>(function(){function y(){var s=(((window.NXKPI||{}).meta||{}).asOf||(window.NXKPI||{}).asOf||'');s=String(s||'');var m=s.match(/(\d{1,2})\.(\d{1,2})/);if(!m)return null;var mo=+m[1],d=+m[2];return {mo:mo,d:d};}function en(){var l=(document.documentElement.lang||'').toLowerCase();if(l.indexOf('en')===0)return true;try{if(typeof LANG!=='undefined')return LANG==='en';}catch(e){}try{if(typeof CURLANG!=='undefined')return CURLANG==='en';}catch(e){}try{if(typeof EN!=='undefined'&&typeof EN==='boolean')return EN;}catch(e){}try{if(typeof zh!=='undefined'&&typeof zh==='boolean')return !zh;}catch(e){}return false;}var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];function r(){var el=document.getElementById('asOfBadge');if(!el)return;var a=y();if(!a){el.style.display='none';return;}el.textContent=en()?('📅 Data as of '+a.d+' '+M[a.mo-1]+' 2026'):('📅 数据截止 2026.'+a.mo+'.'+a.d);}r();window.addEventListener('message',function(){setTimeout(r,60);});document.addEventListener('click',function(){setTimeout(r,60);});})();</script>
+<script>(function(){var P={"zh": {"t": "📜 NX 澳门航空 Q4 后返政策要求", "h": ["档位", "任务 (SGD)", "任务 (MOP)", "起飞日期（首段）", "后返比例（累进）", "状态"], "r": [["T1 🎯目标", "17,995", "113,750", "2026年10月1日 ~ 2026年12月31日", "1.0%", "✅ 已达"], ["T2", "23,135", "146,250", "2026年10月1日 ~ 2026年12月31日", "1.5%", "✅ 已达"], ["T3", "51,410", "325,000", "2026年10月1日 ~ 2026年12月31日", "3.0%", "⏳ 还差 25,761"]], "n": "675 票号、SIN 始发 · 排除 I/X（兑换）与 K（团队）舱 · 按首段起飞日期计（含已出票未起飞）· 累进计算 · 最低返点 MOP > 50 · 📈 销售进度=含已出票未起飞；🛫 结算进度=仅首段已起飞"}, "en": {"t": "📜 NX Air Macau Q4 Incentive Policy", "h": ["Tier", "Target (SGD)", "Target (MOP)", "Departure (1st seg)", "Rate (progressive)", "Status"], "r": [["T1 🎯 target", "17,995", "113,750", "1 Oct 2026 ~ 31 Dec 2026", "1.0%", "✅ met"], ["T2", "23,135", "146,250", "1 Oct 2026 ~ 31 Dec 2026", "1.5%", "✅ met"], ["T3", "51,410", "325,000", "1 Oct 2026 ~ 31 Dec 2026", "3.0%", "⏳ short 25,761"]], "n": "675 tickets, SIN origin · excl. I/X (redemption) and K (group) · by first-segment date (incl. unflown) · progressive · min payout MOP > 50 · 📈 Sales incl. unflown; 🛫 Settlement flown only"}};function en(){var l=(document.documentElement.lang||"").toLowerCase();if(l.indexOf("en")===0)return true;try{if(typeof LANG!=="undefined")return LANG==="en";}catch(e){}try{if(typeof CURLANG!=="undefined")return CURLANG==="en";}catch(e){}try{if(typeof zh!=="undefined"&&typeof zh==="boolean")return !zh;}catch(e){}return false;}
+function r(){var el=document.getElementById("policyBox");if(!el)return;var p=P[en()?"en":"zh"];
+var h='<div style="font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:8px">'+p.t+'</div><div style="overflow-x:auto"><table class="dt" style="width:100%;font-size:13px"><thead><tr>'+p.h.map(function(x){return '<th style="text-align:left">'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+p.r.forEach(function(x){h+='<tr>'+x.map(function(c,i){return '<td style="text-align:left;'+(i===0?'font-weight:700;color:#152237':'')+(/%$/.test(c)?';color:#0d9f5f;font-weight:800':'')+(/不返点|no rebate/.test(c)?';color:#d97706':'')+'">'+c+'</td>';}).join('')+'</tr>';});
+el.innerHTML=h+'</tbody></table></div><div style="font-size:11.5px;color:#64748b;margin-top:6px">'+p.n+'</div>';}
+r();window.addEventListener("message",function(){setTimeout(r,80);});document.addEventListener("click",function(){setTimeout(r,80);});})();</script>
 </body></html>
